@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+checkpoints/
+workspaces_temp/
+log/
+cache/
+figures/
+figures_data/
+paper/
+*.pdf
+*.png
