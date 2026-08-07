@@ -6,5 +6,8 @@ checkpoints/
 workspaces_temp/
 log/
 cache/
+figures/
 figures_data/
 paper/
+*.pdf
+*.png

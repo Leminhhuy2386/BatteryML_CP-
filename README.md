@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Pre-Publication Restricted Codebase Release**
-> This repository contains the experimental results (`figures/`, `tables/`), the evaluation pipeline (`evaluation.py`), and the plotting compiler (`main.py`) for the paper:
+> This repository contains the experimental results (`tables/`), the evaluation pipeline (`evaluation.py`), and the plotting compiler (`main.py`) for the paper:
 > *"Distribution-Free Conformal Prediction and Physics-Guided Deep Learning for Calibration-Guaranteed Battery Remaining Useful Life Prognostics"*.
 > **The full source code (including model training pipelines, ensembles, and baseline runs) will be published immediately after the paper is accepted for publication.**
 
@@ -88,7 +88,7 @@ Instead of using a global scalar gate, LMDN uses a dynamic `gate_head` MLP to ou
 The gating head is regularized around a 50-50 prior ($0.50$) to ensure balanced ensembling.
 
 ### Figure 3: Proposed LMDN Model Architecture Schematic
-![Figure 3: Proposed LMDN Architecture Schematic](figures/fig3_lmdn_architecture.png)
+*(Figure omitted in pre-publication repository)*
 
 ### Table 6: Detailed LMDN Layer Configuration ($C = 32$, $H = 100$, $W = 1000$)
 
@@ -152,7 +152,7 @@ The gating head is regularized around a 50-50 prior ($0.50$) to ensure balanced 
 | **CLO** | RF | 179.50 | 121.98 | 0.926 | 780.09 | 0.979 | 0.954 | 1303.60 | 0.964 | 0.914 | 604.82 | 1.000 | 0.943 | 808.67 | 0.929 |
 
 ### Figure 1: Classical Conformal Prediction Comparison (Ridge vs. RF)
-![Figure 1: Conformal Intervals 2x5 Grid](figures/fig1_conformal_intervals.png)
+*(Figure omitted in pre-publication repository)*
 
 *   **Analysis of Classical UQ (Table 2 & Figure 1):** Random Forest (RF) achieves significantly lower Point RMSE and MAE than Ridge Regression on LFP cells (e.g., RMSE of $129.21$ vs $168.20$ on MATR-1).
 *   Comparing CP methods, **Split Conformal Prediction (SCP)** yields a constant interval width (e.g., $1012.87$ for Ridge on MATR-1) across the entire cycle life, which is inefficient.
@@ -177,7 +177,7 @@ The gating head is regularized around a 50-50 prior ($0.50$) to ensure balanced 
 | **CLO** | **LMDN (Ours)** | **159.32** | **113.50** | 0.800 | **298.23** | 0.929 | 0.886 | **377.03** | 1.000 |
 
 ### Figure 2: Deep Learning Conformal Calibration Comparison (LSTM vs. LMDN)
-![Figure 2: DL Calibration 2x5 Grid](figures/fig2_deep_calibration.png)
+*(Figure omitted in pre-publication repository)*
 
 *   **Analysis of Deep Learning Benchmark (Table 3 & Figure 2):** 
     1.  **Point Prediction Performance:** The proposed LMDN model significantly improves point metrics on HUST (RMSE $382.12$ vs $475.32$), SNL (RMSE $289.51$ vs $340.93$), and CLO (RMSE $159.32$ vs $228.06$) compared to the LSTM baseline. This proves that the physical degradation-rate pathway and dynamic ensembling gating successfully guide the network to make physically realistic predictions.
@@ -224,6 +224,6 @@ We evaluate the sensitivity of the prediction intervals across different nominal
 
 ### 3.6 Latent Sequence Representations (Figure 4)
 Figure 4 displays the t-SNE projections of the latent sequence representations learned by LMDN's feature extractor.
-![Figure 4: t-SNE of Latent degradation space](figures/fig4_tsne_latent.png)
+*(Figure omitted in pre-publication repository)*
 
 *   **Analysis of Latent Spaces:** The t-SNE plot shows that the sequence embeddings are clustered and follow a monotonic trajectory mapping directly to the RUL and cycle life. This confirms that the capacity-consistency and monotonicity loss constraints successfully project the high-dimensional capacity curves into a smooth, physics-consistent latent manifold.
