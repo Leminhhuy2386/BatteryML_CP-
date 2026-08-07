@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Deep Learning Conformal Calibration Benchmark: LSTM vs. LMDN (Nominal Confidence Level: 90\%)}
+\label{tab:deep_benchmark}
+\small
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Dataset & Model & Point & Point & \multicolumn{3}{c}{SCP} & \multicolumn{3}{c}{NSCP} \\
+ & & RMSE & MAE & Cov. & Width & Late Cov. & Cov. & Width & Late Cov. \\
+\midrule
+\textbf{MATR-1} & LSTM (Baseline) & 182.45 & 112.79 & 0.976 & 1388.98 & 1.000 & 0.952 & 912.63 & 1.000 \\
+\textbf{\textbf{MATR-1}} & \textbf{LMDN (Ours)} & 247.66 & 126.18 & 0.976 & 2158.55 & 1.000 & 0.952 & 699.00 & 1.000 \\
+\textbf{MATR-2} & LSTM (Baseline) & 257.19 & 217.41 & 1.000 & 1388.98 & 1.000 & 0.925 & 946.69 & 0.750 \\
+\textbf{\textbf{MATR-2}} & \textbf{LMDN (Ours)} & 310.01 & 197.44 & 1.000 & 2158.55 & 1.000 & 0.950 & 1287.27 & 1.000 \\
+\textbf{HUST} & LSTM (Baseline) & 475.32 & 386.50 & 1.000 & 2407.72 & 1.000 & 0.818 & 2109.66 & 0.800 \\
+\textbf{\textbf{HUST}} & \textbf{LMDN (Ours)} & 382.12 & 309.25 & 1.000 & 2159.84 & 1.000 & 0.909 & 1650.54 & 0.800 \\
+\textbf{SNL} & LSTM (Baseline) & 340.93 & 262.99 & 1.000 & 2232.58 & 1.000 & 1.000 & 3973.44 & 1.000 \\
+\textbf{\textbf{SNL}} & \textbf{LMDN (Ours)} & 289.51 & 220.56 & 1.000 & 2205.04 & 1.000 & 1.000 & 2472.69 & 1.000 \\
+\textbf{CLO} & LSTM (Baseline) & 228.06 & 135.03 & 0.886 & 565.28 & 0.929 & 0.886 & 785.03 & 0.929 \\
+\textbf{\textbf{CLO}} & \textbf{LMDN (Ours)} & 159.32 & 113.50 & 0.800 & 298.23 & 0.929 & 0.886 & 377.03 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

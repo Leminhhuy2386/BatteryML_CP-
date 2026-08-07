@@ -1,3 +1,13 @@
+# Calibration-Guaranteed Battery Remaining Useful Life Prognostics: Conformalized Physics-Guided Deep Learning
+
+> [!IMPORTANT]
+> **Pre-Publication Restricted Codebase Release**
+> This repository contains the experimental results (`figures/`, `tables/`), the evaluation pipeline (`evaluation.py`), and the plotting compiler (`main.py`) for the paper:
+> *"Distribution-Free Conformal Prediction and Physics-Guided Deep Learning for Calibration-Guaranteed Battery Remaining Useful Life Prognostics"*.
+> **The full source code (including model training pipelines, ensembles, and baseline runs) will be published immediately after the paper is accepted for publication.**
+
+---
+
 # Comprehensive Research Report: Physics-Guided Deep Learning and Conformal Prediction for Battery RUL Estimation
 
 This report documents the detailed ideas, mathematical principles, model architecture, experimental results, and critical analysis of our framework for Remaining Useful Life (RUL) estimation of lithium-ion batteries. We evaluate our methods across five diverse datasets: **MATR-1**, **MATR-2**, **HUST**, **SNL**, and **CLO**.

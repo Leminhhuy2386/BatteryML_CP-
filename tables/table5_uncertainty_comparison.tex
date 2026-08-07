@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Uncertainty Quantification Benchmark on LMDN: Conformal Prediction (NSCP) vs. MC Dropout vs. Deep Ensemble (Nominal Confidence Level: 90\%)}
+\label{tab:uncertainty_comparison}
+\small
+\begin{tabular}{llccc}
+\toprule
+Dataset & Uncertainty Model & Coverage & Mean Interval Width & Late Coverage (EOL Mask) \\
+\midrule
+\textbf{MATR-1} & NSCP (Conformal) & \textbf{0.952} & 699.00 & \textbf{1.000} \\
+ & MC Dropout & 0.667 & 250.82 & 0.778 \\
+ & Deep Ensemble (E=3) & 0.286 & 132.18 & 0.000 \\
+\midrule
+\textbf{MATR-2} & NSCP (Conformal) & \textbf{0.950} & 1287.27 & \textbf{1.000} \\
+ & MC Dropout & 0.650 & 368.22 & 0.750 \\
+ & Deep Ensemble (E=3) & 0.225 & 129.27 & 0.625 \\
+\midrule
+\textbf{HUST} & NSCP (Conformal) & \textbf{0.909} & 1650.54 & 0.800 \\
+ & MC Dropout & 0.273 & 338.93 & 0.200 \\
+ & Deep Ensemble (E=3) & 0.318 & 419.98 & 0.200 \\
+\midrule
+\textbf{SNL} & NSCP (Conformal) & \textbf{1.000} & 2472.69 & \textbf{1.000} \\
+ & MC Dropout & 0.600 & 501.19 & 0.667 \\
+ & Deep Ensemble (E=3) & 0.467 & 460.15 & 0.000 \\
+\midrule
+\textbf{CLO} & NSCP (Conformal) & \textbf{0.886} & 377.03 & \textbf{1.000} \\
+ & MC Dropout & 0.629 & 290.35 & 0.857 \\
+ & Deep Ensemble (E=3) & 0.143 & 75.03 & 0.000 \\
+
+\bottomrule
+\end{tabular}
+\end{table*}

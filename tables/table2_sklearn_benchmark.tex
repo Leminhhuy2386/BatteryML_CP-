@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Main Point Predictor and Conformal Prediction Benchmark (Nominal Confidence Level: 90\%)}
+\label{tab:main_benchmark}
+\small
+\begin{tabular}{llrrrrrrrrrrrrrr}
+\toprule
+Dataset & Model & Point & Point & \multicolumn{3}{c}{SCP} & \multicolumn{3}{c}{NSCP} & \multicolumn{3}{c}{Jackknife+} & \multicolumn{3}{c}{HCC-CP (Ours)} \\
+ & & RMSE & MAE & Cov. & Width & Late Cov. & Cov. & Width & Late Cov. & Cov. & Width & Late Cov. & Cov. & Width & Late Cov. \\
+\midrule
+\textbf{MATR-1} & \texttt{ridge} & 168.20 & 127.23 & 0.945 & 1012.87 & 0.978 & 0.981 & 1046.00 & 1.000 & 0.952 & 524.33 & 1.000 & 1.000 & 677.20 & 1.000 \\
+ & \texttt{rf} & 129.21 & 84.21 & 0.950 & 1305.10 & 1.000 & 0.957 & 1336.71 & 0.978 & 0.952 & 500.22 & 1.000 & 0.952 & 741.56 & 1.000 \\
+\textbf{MATR-2} & \texttt{ridge} & 209.47 & 142.46 & 0.923 & 1012.87 & 0.938 & 0.948 & 1193.64 & 0.900 & 0.875 & 527.73 & 0.750 & 0.925 & 729.44 & 1.000 \\
+ & \texttt{rf} & 211.63 & 146.51 & 0.932 & 1305.10 & 0.912 & 0.972 & 2087.96 & 0.887 & 0.900 & 535.46 & 0.875 & 0.975 & 1014.59 & 0.875 \\
+\textbf{HUST} & \texttt{ridge} & 398.89 & 331.92 & 0.895 & 1358.43 & 0.940 & 0.936 & 2498.15 & 0.920 & 0.909 & 1224.98 & 1.000 & 0.955 & 1900.12 & 1.000 \\
+ & \texttt{rf} & 358.34 & 297.16 & 0.964 & 1564.68 & 1.000 & 0.959 & 2582.32 & 0.980 & 0.955 & 1445.76 & 1.000 & 1.000 & 2375.84 & 1.000 \\
+\textbf{SNL} & \texttt{ridge} & 468.28 & 393.79 & 0.900 & 1547.09 & 0.767 & 0.907 & 1540.13 & 0.700 & 0.933 & 1793.33 & 1.000 & 1.000 & 4655.05 & 1.000 \\
+ & \texttt{rf} & 346.54 & 237.21 & 0.980 & 2277.43 & 1.000 & 0.967 & 2981.30 & 0.933 & 1.000 & 2447.94 & 1.000 & 1.000 & 6081.78 & 1.000 \\
+\textbf{CLO} & \texttt{ridge} & 200.76 & 149.72 & 0.956 & 729.64 & 1.000 & 0.973 & 1426.40 & 1.000 & 0.957 & 660.31 & 1.000 & 1.000 & 1067.37 & 1.000 \\
+ & \texttt{rf} & 179.50 & 121.98 & 0.926 & 780.09 & 0.979 & 0.954 & 1303.60 & 0.964 & 0.914 & 604.82 & 1.000 & 0.943 & 808.67 & 0.929 \\
+\bottomrule
+\end{tabular}
+\end{table*}
