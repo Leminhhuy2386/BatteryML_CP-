@@ -39,6 +39,32 @@ We implement **Normalized Split Conformal Prediction (NSCP)**. The workflow is a
 5. **Formulate Prediction Intervals:** For a new test cell, the calibrated prediction interval is defined as:
    $$\hat{C}(X_{\text{test}}) = \left[ \hat{\mu}(X_{\text{test}}) - q \cdot \hat{\sigma}(X_{\text{test}}), \ \hat{\mu}(X_{\text{test}}) + q \cdot \hat{\sigma}(X_{\text{test}}) \right]$$
 
+### 1.4 Model Input Feature Representation
+Depending on the category of the forecasting model, we employ two distinct types of input feature extractors:
+
+#### 1.4.1 Deep Learning Sequence Input (LMDN & LSTM)
+Deep learning models ingest the entire cycle-by-cycle capacity degradation sequence during the early lifetime of the battery:
+- **Extractor:** `VoltageCapacityMatrixFeatureExtractor`
+- **Input Dimension:** $H \times W = 100 \times 1000$ (representing 100 cycles and 1000 voltage points). Passed to PyTorch models as a 4D tensor: `(Batch_Size, 1, 100, 1000)`.
+- **Formulation:**
+  1. *Interpolation:* The discharge capacity curve at cycle $k$, denoted as $Q_k(V)$, is interpolated over the operating voltage range at $W = 1000$ equally-spaced voltage points to yield a standardized capacity vector $Q_k \in \mathbb{R}^{1000}$.
+  2. *Baseline Subtraction:* To isolate degradation, the capacity curve of cycle $9$ is taken as a baseline $Q_9(V)$. For each cycle $k$ from $0$ to $99$, the model computes the capacity difference curve:
+     $$\Delta Q_k(V) = Q_k(V) - Q_9(V)$$
+  3. *Matrix Compilation:* Stacking these capacity difference vectors sequentially for the first $H = 100$ cycles (from cycle $0$ to cycle $99$) produces a $100 \times 1000$ matrix.
+  4. *Denoising & Stability:* Moving average smoothing is applied to the capacity curves to filter out measurement sensor noise. Any interpolation anomalies resulting in NaNs or infinite values are replaced with $0.0$.
+
+#### 1.4.2 Classical Machine Learning Input (Ridge, RF, GPR, PCR, PLSR, XGB)
+These baseline models use lower-dimensional summary statistics extracted from early cycles, based on the classical Severson et al. *(Nature Energy, 2019)* framework:
+- **Extractor:** `DischargeModelFeatureExtractor`
+- **Input Dimension:** A 6-dimensional feature vector per cell.
+- **Detailed Features Extracted:**
+  1. *Minimum of $\Delta Q_{99-10}(V)$*: The minimum value of the capacity difference curve between cycle 10 and cycle 99.
+  2. *Variance of $\Delta Q_{99-10}(V)$*: The variance of the capacity difference curve.
+  3. *Skewness of $\Delta Q_{99-10}(V)$*: The skewness of the capacity difference curve.
+  4. *Kurtosis of $\Delta Q_{99-10}(V)$*: The kurtosis of the capacity difference curve.
+  5. *Early Discharge Capacity*: The raw capacity at cycle 2.
+  6. *Capacity Difference*: The difference between the maximum discharge capacity and the discharge capacity at cycle 2.
+
 ---
 
 ## 2. Upgraded LMDN Model Structure
@@ -98,6 +124,7 @@ The gating head is regularized around a 50-50 prior ($0.50$) to ensure balanced 
 | | ReLU | 32 | 32 | ReLU | — |
 | | Dropout | 32 | 32 | — | $p = 0.2$ |
 | **SOH Head** $\sigma_\phi$ | Linear | 32 | 16 | — | — |
+| | ReLU | 16 | 16 | ReLU | — |
 | | Linear + Sigmoid | 16 | 1 | Sigmoid | — |
 | **Sequence LSTM** | LSTM (1 layer) | 32 | 16 | — | — |
 | **Sequence FC** $\text{MLP}_\text{seq}$ | Linear | 48 | 16 | — | — |
