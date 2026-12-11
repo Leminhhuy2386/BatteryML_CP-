@@ -1,25 +1,25 @@
 \begin{table}[!t]
-\caption{Exact LMDN--NSCP Sensitivity Across Nominal Coverage Levels (Mean$\pm$Std Over 5 Seeds)}
+\caption{\rev{Exact} LMDN--NSCP Sensitivity Across Nominal Coverage Levels (\rev{Mean$\pm$Std Over 5 Seeds})}
 \label{tab:calibration_sensitivity}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-Dataset ($N_{\mathrm{cal}}$) & $1-\alpha$ & $k_\alpha$ & Emp. Cov. & Mean Width \\
+Dataset \rev{($N_{\mathrm{cal}}$)} & $1-\alpha$ & \rev{$k_\alpha$} & Emp. Cov. & Mean Width \\
 \midrule
-\textbf{CLO (22)} & 0.80 & 19 & 0.834$\pm$0.049 & 339.0$\pm$33.7 \\
- & 0.90 & 21 & 0.934$\pm$0.038 & 581.4$\pm$264.2 \\
- & 0.95 & 22 & 0.954$\pm$0.042 & 1034.3$\pm$692.2 \\
+\textbf{CLO \rev{(22)}} & 0.80 & \rev{19} & \rev{0.834$\pm$0.049} & \rev{339.0$\pm$33.7} \\
+ & 0.90 & \rev{21} & \rev{0.934$\pm$0.038} & \rev{581.4$\pm$264.2} \\
+ & 0.95 & \rev{22} & \rev{0.954$\pm$0.042} & \rev{1034.3$\pm$692.2} \\
 \midrule
-\textbf{HUST 80/20 (11)} & 0.80 & 10 & 0.709$\pm$0.121 & 1138.5$\pm$133.6 \\
- & 0.90 & 11 & 0.882$\pm$0.110 & 1609.5$\pm$376.2 \\
- & 0.95 & 12 & 1.000$\pm$0.000 & $\infty$ \\
+\textbf{HUST \rev{80/20 (11)}} & 0.80 & \rev{10} & \rev{0.709$\pm$0.121} & \rev{1138.5$\pm$133.6} \\
+ & 0.90 & \rev{11} & \rev{0.882$\pm$0.110} & \rev{1609.5$\pm$376.2} \\
+ & 0.95 & \rev{12} & \rev{1.000$\pm$0.000} & \rev{$\infty$} \\
 \midrule
-\textbf{HUST 65/35 (19)} & 0.80 & 16 & 0.700$\pm$0.106 & 1073.3$\pm$176.1 \\
- & 0.90 & 18 & 0.764$\pm$0.078 & 1257.9$\pm$216.4 \\
- & 0.95 & 19 & 0.836$\pm$0.094 & 1639.7$\pm$375.5 \\
+\rev{\textbf{HUST 65/35 (19)}} & \rev{0.80} & \rev{16} & \rev{0.700$\pm$0.106} & \rev{1073.3$\pm$176.1} \\
+ & \rev{0.90} & \rev{18} & \rev{0.764$\pm$0.078} & \rev{1257.9$\pm$216.4} \\
+ & \rev{0.95} & \rev{19} & \rev{0.836$\pm$0.094} & \rev{1639.7$\pm$375.5} \\
 \bottomrule
 \end{tabular*}
-\parbox{\columnwidth}{\vspace{2pt}\scriptsize\textit{Note:} Under exact Eq.~(\ref{eq:nscp_quantile}), finite 95\% intervals require $N_{\mathrm{cal}}\ge 19$. On HUST 80/20 ($N_{\mathrm{cal}}=11$), $k_{0.05}=12=N_{\mathrm{cal}}+1$ yields $q_{\mathrm{nscp}}=+\infty$ (guaranteed coverage $1.000$). Increasing $N_{\mathrm{cal}}$ to 19 (65/35 split) restores finite 95\% intervals.}
+\parbox{\columnwidth}{\vspace{2pt}\scriptsize\rev{\textit{Note:} Under exact Eq.~(\ref{eq:nscp_quantile}), finite 95\% intervals require $N_{\mathrm{cal}}\ge 19$. On HUST 80/20 ($N_{\mathrm{cal}}=11$), $k_{0.05}=12=N_{\mathrm{cal}}+1$ yields $q_{\mathrm{nscp}}=+\infty$ (guaranteed coverage $1.000$). Increasing $N_{\mathrm{cal}}$ to 19 (65/35 split) restores finite 95\% intervals.}}
 \end{table}

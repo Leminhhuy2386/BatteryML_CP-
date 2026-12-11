@@ -1,28 +1,28 @@
 \begin{table*}[!t]
-\caption{Deep Learning Conformal Calibration Benchmark: LSTM vs. LMDN (90\% Nominal Coverage; Mean$\pm$Std Over 5 Seeds/Splits)}
+\caption{Deep Learning Conformal Calibration Benchmark: LSTM vs. LMDN (90\% Nominal Coverage; \rev{Mean$\pm$Std Over 5 Seeds/Splits})}
 \label{tab:deep_benchmark}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
 \toprule
-Dataset & Model & Point RMSE & Point MAE & \multicolumn{3}{c}{SCP (Exact)} & \multicolumn{3}{c}{NSCP (Exact)} \\
- & & (cycles) & (cycles) & Cov. & Width & Low-RUL & Cov. & Width & Low-RUL \\
+Dataset & Model & Point RMSE & Point MAE & \multicolumn{3}{c}{SCP \rev{(Exact)}} & \multicolumn{3}{c}{NSCP \rev{(Exact)}} \\
+ & & (cycles) & (cycles) & Cov. & Width & \rev{Low-RUL} & Cov. & Width & \rev{Low-RUL} \\
 \midrule
-\textbf{MATR-1} & LSTM~\cite{ren_data-driven_2021} & 193.0$\pm$67.7 & 118.1$\pm$27.0 & 0.957$\pm$0.038 & 1335.3$\pm$648.8 & 0.978 & 0.933$\pm$0.035 & 902.6$\pm$325.6 & 0.978 \\
- & \textbf{LMDN (Ours)} & 261.5$\pm$70.7 & 131.6$\pm$24.5 & 0.948$\pm$0.057 & 2120.6$\pm$939.5 & 1.000 & 0.952$\pm$0.026 & 804.4$\pm$306.8 & 0.978 \\
+\textbf{MATR-1} & LSTM~\cite{ren_data-driven_2021} & \rev{193.0$\pm$67.7} & \rev{118.1$\pm$27.0} & \rev{0.957$\pm$0.038} & \rev{1335.3$\pm$648.8} & \rev{0.978} & \rev{0.933$\pm$0.035} & \rev{902.6$\pm$325.6} & \rev{0.978} \\
+ & \textbf{LMDN (Ours)} & \rev{261.5$\pm$70.7} & \rev{131.6$\pm$24.5} & \rev{0.948$\pm$0.057} & \rev{2120.6$\pm$939.5} & 1.000 & \rev{0.952$\pm$0.026} & \rev{804.4$\pm$306.8} & \rev{0.978} \\
 \midrule
-\textbf{MATR-2} & LSTM~\cite{ren_data-driven_2021} & 233.7$\pm$40.8 & 178.7$\pm$35.5 & 0.965$\pm$0.070 & 1335.3$\pm$648.8 & 0.950 & 0.960$\pm$0.068 & 1105.5$\pm$341.6 & 0.950 \\
- & \textbf{LMDN (Ours)} & 348.9$\pm$47.9 & 233.0$\pm$34.5 & 0.920$\pm$0.160 & 2120.6$\pm$939.5 & 0.975 & 0.885$\pm$0.118 & 1217.7$\pm$438.7 & 0.925 \\
+\textbf{MATR-2} & LSTM~\cite{ren_data-driven_2021} & \rev{233.7$\pm$40.8} & \rev{178.7$\pm$35.5} & \rev{0.965$\pm$0.070} & \rev{1335.3$\pm$648.8} & \rev{0.950} & \rev{0.960$\pm$0.068} & \rev{1105.5$\pm$341.6} & \rev{0.950} \\
+ & \textbf{LMDN (Ours)} & \rev{348.9$\pm$47.9} & \rev{233.0$\pm$34.5} & \rev{0.920$\pm$0.160} & \rev{2120.6$\pm$939.5} & \rev{0.975} & \rev{0.885$\pm$0.118} & \rev{1217.7$\pm$438.7} & \rev{0.925} \\
 \midrule
-\textbf{HUST} & LSTM~\cite{ren_data-driven_2021} & 467.5$\pm$45.1 & 372.2$\pm$37.3 & 0.927$\pm$0.102 & 2037.8$\pm$603.8 & 0.880 & 0.891$\pm$0.098 & 3372.0$\pm$1394.1 & 0.760 \\
- & \textbf{LMDN (Ours)} & 453.8$\pm$40.1 & 372.6$\pm$34.9 & 0.864$\pm$0.104 & 1628.5$\pm$464.4 & 0.720 & 0.882$\pm$0.110 & 1609.5$\pm$376.2 & 0.720 \\
+\textbf{HUST} & LSTM~\cite{ren_data-driven_2021} & \rev{467.5$\pm$45.1} & \rev{372.2$\pm$37.3} & \rev{0.927$\pm$0.102} & \rev{2037.8$\pm$603.8} & \rev{0.880} & \rev{0.891$\pm$0.098} & \rev{3372.0$\pm$1394.1} & \rev{0.760} \\
+ & \textbf{LMDN (Ours)} & \rev{453.8$\pm$40.1} & \rev{372.6$\pm$34.9} & \rev{0.864$\pm$0.104} & \rev{1628.5$\pm$464.4} & \rev{0.720} & \rev{0.882$\pm$0.110} & \rev{1609.5$\pm$376.2} & \rev{0.720} \\
 \midrule
-\textbf{SNL} & LSTM~\cite{ren_data-driven_2021} & 678.1$\pm$179.4 & 558.0$\pm$183.7 & 0.893$\pm$0.108 & 2524.2$\pm$471.9 & 1.000 & 0.893$\pm$0.108 & 2745.2$\pm$465.0 & 1.000 \\
- & \textbf{LMDN (Ours)} & 774.0$\pm$172.9 & 627.5$\pm$171.2 & 0.813$\pm$0.107 & 2206.9$\pm$217.0 & 0.733 & 0.973$\pm$0.033 & 3787.8$\pm$662.9 & 0.933 \\
+\textbf{SNL} & LSTM~\cite{ren_data-driven_2021} & \rev{678.1$\pm$179.4} & \rev{558.0$\pm$183.7} & \rev{0.893$\pm$0.108} & \rev{2524.2$\pm$471.9} & 1.000 & \rev{0.893$\pm$0.108} & \rev{2745.2$\pm$465.0} & 1.000 \\
+ & \textbf{LMDN (Ours)} & \rev{774.0$\pm$172.9} & \rev{627.5$\pm$171.2} & \rev{0.813$\pm$0.107} & \rev{2206.9$\pm$217.0} & \rev{0.733} & \rev{0.973$\pm$0.033} & \rev{3787.8$\pm$662.9} & \rev{0.933} \\
 \midrule
-\textbf{CLO} & LSTM~\cite{ren_data-driven_2021} & 215.4$\pm$25.8 & 124.5$\pm$15.7 & 0.894$\pm$0.076 & 823.7$\pm$547.6 & 0.957 & 0.903$\pm$0.070 & 1081.3$\pm$494.0 & 0.857 \\
- & \textbf{LMDN (Ours)} & 175.2$\pm$13.7 & 114.6$\pm$4.4 & 0.897$\pm$0.058 & 539.2$\pm$262.7 & 0.957 & 0.934$\pm$0.038 & 581.4$\pm$264.2 & 1.000 \\
+\textbf{CLO} & LSTM~\cite{ren_data-driven_2021} & \rev{215.4$\pm$25.8} & \rev{124.5$\pm$15.7} & \rev{0.894$\pm$0.076} & \rev{823.7$\pm$547.6} & \rev{0.957} & \rev{0.903$\pm$0.070} & \rev{1081.3$\pm$494.0} & \rev{0.857} \\
+ & \textbf{LMDN (Ours)} & \rev{175.2$\pm$13.7} & \rev{114.6$\pm$4.4} & \rev{0.897$\pm$0.058} & \rev{539.2$\pm$262.7} & \rev{0.957} & \rev{0.934$\pm$0.038} & \rev{581.4$\pm$264.2} & 1.000 \\
 \bottomrule
 \end{tabular*}
 \end{table*}

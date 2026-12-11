@@ -1,5 +1,5 @@
 \begin{table*}[!t]
-\caption{Classical Point Predictor and Exact Conformal Prediction Benchmark (90\% Nominal Coverage; Mean$\pm$Std Over 10 Splits for SCP/NSCP)}
+\caption{Classical Point Predictor and \rev{Exact} Conformal Prediction Benchmark (90\% Nominal Coverage; \rev{Mean$\pm$Std Over 10 Splits for SCP/NSCP})}
 \label{tab:main_benchmark}
 \centering
 \scriptsize
@@ -7,24 +7,24 @@
 \renewcommand{\arraystretch}{0.98}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrrrr@{}}
 \toprule
-Dataset & Model & Point & Point & \multicolumn{3}{c}{SCP~\cite{xu_novel_2026}} & \multicolumn{3}{c}{NSCP} & \multicolumn{3}{c}{Jackknife+} & \multicolumn{3}{c}{HCC-CP (5-fold)} \\
- & & RMSE & MAE & Cov. & Width & Low-RUL & Cov. & Width & Low-RUL & Cov. & Width & Low-RUL & Cov. & Width & Low-RUL \\
+Dataset & Model & Point & Point & \multicolumn{3}{c}{SCP~\cite{xu_novel_2026}} & \multicolumn{3}{c}{NSCP} & \multicolumn{3}{c}{Jackknife+} & \multicolumn{3}{c}{HCC-CP \rev{(5-fold)}} \\
+ & & RMSE & MAE & Cov. & Width & \rev{Low-RUL} & Cov. & Width & \rev{Low-RUL} & Cov. & Width & \rev{Low-RUL} & Cov. & Width & \rev{Low-RUL} \\
 \midrule
-\textbf{MATR-1} & \texttt{ridge} & 168.20 & 127.23 & 0.945 & 1012.9 & 0.978 & 0.981 & 1046.0 & 1.000 & 0.952 & 546.5 & 1.000 & 1.000 & 689.7 & 1.000 \\
- & \texttt{rf} & 128.86 & 83.51 & 0.950 & 1305.1 & 1.000 & 0.957 & 1336.6 & 0.978 & 0.952 & 626.1 & 1.000 & 0.952 & 742.2 & 1.000 \\
+\textbf{MATR-1} & \texttt{ridge} & 168.20 & 127.23 & 0.945 & 1012.9 & 0.978 & 0.981 & 1046.0 & 1.000 & 0.952 & \rev{521.4} & 1.000 & 1.000 & \rev{689.7} & 1.000 \\
+ & \texttt{rf} & \rev{128.86} & \rev{84.42} & 0.950 & \rev{1303.7} & 1.000 & 0.957 & \rev{1336.6} & 0.978 & \rev{0.976} & \rev{498.5} & 1.000 & 0.952 & \rev{742.2} & 1.000 \\
 \midrule
-\textbf{MATR-2} & \texttt{ridge} & 209.47 & 142.46 & 0.923 & 1012.9 & 0.938 & 0.948 & 1193.6 & 0.900 & 0.875 & 555.2 & 0.750 & 0.925 & 742.9 & 1.000 \\
- & \texttt{rf} & 210.58 & 140.54 & 0.932 & 1305.1 & 0.912 & 0.972 & 2087.8 & 0.887 & 0.900 & 619.8 & 0.875 & 0.975 & 1015.4 & 0.875 \\
+\textbf{MATR-2} & \texttt{ridge} & 209.47 & 142.46 & 0.923 & 1012.9 & 0.938 & 0.948 & 1193.6 & 0.900 & 0.875 & \rev{525.1} & 0.750 & 0.925 & \rev{742.9} & 1.000 \\
+ & \texttt{rf} & \rev{210.58} & \rev{145.67} & \rev{0.930} & \rev{1303.7} & 0.912 & 0.972 & \rev{2087.8} & 0.887 & 0.900 & \rev{534.0} & 0.875 & 0.975 & \rev{1015.4} & 0.875 \\
 \midrule
-\textbf{HUST} & \texttt{ridge} & 398.89 & 331.92 & 0.918 & 1406.4 & 0.940 & 0.945 & 2702.1 & 0.940 & 0.909 & 1268.7 & 1.000 & 0.955 & 1934.5 & 1.000 \\
- & \texttt{rf} & 352.64 & 286.63 & 0.968 & 1622.2 & 1.000 & 0.964 & 2764.7 & 0.980 & 0.955 & 1548.9 & 1.000 & 1.000 & 2409.5 & 1.000 \\
+\textbf{HUST} & \texttt{ridge} & 398.89 & 331.92 & \rev{0.923} & \rev{1535.9} & \rev{0.980} & \rev{0.945} & \rev{2702.1} & \rev{0.940} & \rev{0.955} & \rev{1223.8} & 1.000 & 0.955 & \rev{1934.5} & 1.000 \\
+ & \texttt{rf} & \rev{352.64} & \rev{293.02} & \rev{0.982} & \rev{1745.4} & 1.000 & \rev{0.964} & \rev{2764.7} & 0.980 & \rev{0.955} & \rev{1440.1} & 1.000 & 1.000 & \rev{2409.5} & 1.000 \\
 \midrule
-\textbf{SNL} & \texttt{ridge} & 468.28 & 393.79 & 0.927 & 1836.4 & 0.867 & 0.933 & 2085.2 & 0.767 & 1.000 & 2931.9 & 1.000 & 1.000 & 8260.4 & 1.000 \\
- & \texttt{rf} & 348.16 & 241.37 & 0.973 & 2462.8 & 1.000 & 0.953 & 3342.6 & 0.900 & 1.000 & 2734.1 & 1.000 & 1.000 & 7409.7 & 1.000 \\
+\textbf{SNL} & \texttt{ridge} & 468.28 & 393.79 & \rev{0.953} & \rev{1814.3} & \rev{0.967} & \rev{0.933} & \rev{2085.2} & \rev{0.900} & \rev{1.000} & \rev{1988.0} & 1.000 & 1.000 & \rev{8260.4} & 1.000 \\
+ & \texttt{rf} & \rev{348.16} & \rev{238.12} & \rev{0.987} & \rev{2598.1} & 1.000 & \rev{0.953} & \rev{3342.6} & \rev{0.967} & 1.000 & \rev{2572.4} & 1.000 & 1.000 & \rev{7409.7} & 1.000 \\
 \midrule
-\textbf{CLO} & \texttt{ridge} & 200.76 & 149.72 & 0.956 & 744.2 & 1.000 & 0.976 & 1542.1 & 1.000 & 0.957 & 726.8 & 1.000 & 1.000 & 1121.1 & 1.000 \\
- & \texttt{rf} & 181.61 & 122.53 & 0.936 & 835.2 & 0.979 & 0.956 & 1383.5 & 0.971 & 0.914 & 625.6 & 1.000 & 0.943 & 840.1 & 0.929 \\
+\textbf{CLO} & \texttt{ridge} & 200.76 & 149.72 & \rev{0.963} & \rev{779.0} & 1.000 & \rev{0.976} & \rev{1542.1} & 1.000 & \rev{0.971} & \rev{668.4} & 1.000 & 1.000 & \rev{1121.1} & 1.000 \\
+ & \texttt{rf} & \rev{181.61} & \rev{122.42} & \rev{0.937} & \rev{838.6} & \rev{0.993} & \rev{0.956} & \rev{1383.5} & \rev{0.979} & \rev{0.943} & \rev{612.2} & 1.000 & 0.943 & \rev{840.1} & \rev{0.929} \\
 \bottomrule
 \end{tabular*}
-\parbox{\textwidth}{\vspace{2pt}\scriptsize\textit{Note:} Classical baselines use low-dimensional Severson variance features (\texttt{VarianceModelFeatureExtractor}). Low-RUL denotes empirical coverage on the lowest-20\% RUL test subgroup. All quantiles use exact finite-sample order statistics.}
+\parbox{\textwidth}{\vspace{2pt}\scriptsize\rev{\textit{Note:} Classical baselines use low-dimensional Severson variance features extracted from $\Delta Q_{100-10}(V)$. Low-RUL denotes empirical coverage on the lowest-20\% RUL test subgroup. All quantiles use exact finite-sample order statistics.}}
 \end{table*}
