@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\caption{SNL Leave-One-Temperature-Out (LOTO) Generalization Under Unseen Ambient Temperatures (90\% Exact NSCP; 3 Seeds)}
+\label{tab:snl_loto}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lclrrr@{}}
+\toprule
+Held-out Temp. & $N_{\mathrm{tr}}/N_{\mathrm{te}}$ & Model & RMSE & Cov. & Width \\
+\midrule
+\textbf{15$\,^{\circ}\mathrm{C}$} & 28/3 & LSTM & 503.3 & 0.778 & 3446.6 \\
+ &  & \textbf{LMDN} & 733.4 & 0.778 & 2038.3 \\
+\midrule
+\textbf{25$\,^{\circ}\mathrm{C}$} & 13/18 & LSTM & 876.7 & 0.667 & 1897.3 \\
+ &  & \textbf{LMDN} & 946.5 & 0.759 & 2315.5 \\
+\midrule
+\textbf{35$\,^{\circ}\mathrm{C}$} & 21/10 & LSTM & 909.7 & 0.867 & 7398.3 \\
+ &  & \textbf{LMDN} & 695.6 & 0.900 & 2382.9 \\
+\bottomrule
+\end{tabular*}
+\end{table}

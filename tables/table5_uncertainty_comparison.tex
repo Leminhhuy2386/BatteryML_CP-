@@ -1,32 +1,42 @@
-\begin{table*}[t]
-\centering
-\caption{Uncertainty Quantification Benchmark on LMDN: Conformal Prediction (NSCP) vs. MC Dropout vs. Deep Ensemble (Nominal Confidence Level: 90\%)}
+\begin{table*}[!t]
+\caption{Fair Uncertainty Quantification Benchmark on LMDN: Uncalibrated vs. Conformalized Methods (90\% Nominal Level)}
 \label{tab:uncertainty_comparison}
-\small
-\begin{tabular}{llccc}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-Dataset & Uncertainty Model & Coverage & Mean Interval Width & Late Coverage (EOL Mask) \\
+Dataset & UQ Method & Calibration Type & Coverage & Mean Width (cycles) & Low-RUL Cov. \\
 \midrule
-\textbf{MATR-1} & NSCP (Conformal) & \textbf{0.952} & 699.00 & \textbf{1.000} \\
- & MC Dropout & 0.667 & 250.82 & 0.778 \\
- & Deep Ensemble (E=3) & 0.286 & 132.18 & 0.000 \\
+\textbf{MATR-1} & MC Dropout ($T=50$)~\cite{wei_remaining_2021} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.714 & 239.7 & 0.778 \\
+ & Deep Ensemble ($E=5$)~\cite{martiri_evidential_2026} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.310 & 76.9 & 0.222 \\
+ & MC Dropout + NSCP (MC-NSCP) & Exact Conformal (MC $\hat{\sigma}$) & 0.905 & 507.2 & 0.889 \\
+ & Deep Ensemble + NSCP (Ens-NSCP) & Exact Conformal (Ens $\hat{\sigma}$) & 1.000 & 3250.9 & 1.000 \\
+ & \textbf{LMDN + NSCP (RF scale, Ours)} & Exact Conformal (RF $\hat{\sigma}$) & 0.952 & 684.8 & 1.000 \\
 \midrule
-\textbf{MATR-2} & NSCP (Conformal) & \textbf{0.950} & 1287.27 & \textbf{1.000} \\
- & MC Dropout & 0.650 & 368.22 & 0.750 \\
- & Deep Ensemble (E=3) & 0.225 & 129.27 & 0.625 \\
+\textbf{MATR-2} & MC Dropout ($T=50$)~\cite{wei_remaining_2021} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.675 & 403.5 & 0.750 \\
+ & Deep Ensemble ($E=5$)~\cite{martiri_evidential_2026} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.250 & 151.6 & 0.750 \\
+ & MC Dropout + NSCP (MC-NSCP) & Exact Conformal (MC $\hat{\sigma}$) & 0.925 & 1109.1 & 0.875 \\
+ & Deep Ensemble + NSCP (Ens-NSCP) & Exact Conformal (Ens $\hat{\sigma}$) & 1.000 & 6407.3 & 1.000 \\
+ & \textbf{LMDN + NSCP (RF scale, Ours)} & Exact Conformal (RF $\hat{\sigma}$) & 0.950 & 1256.0 & 1.000 \\
 \midrule
-\textbf{HUST} & NSCP (Conformal) & \textbf{0.909} & 1650.54 & 0.800 \\
- & MC Dropout & 0.273 & 338.93 & 0.200 \\
- & Deep Ensemble (E=3) & 0.318 & 419.98 & 0.200 \\
+\textbf{HUST} & MC Dropout ($T=50$)~\cite{wei_remaining_2021} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.318 & 334.8 & 0.200 \\
+ & Deep Ensemble ($E=5$)~\cite{martiri_evidential_2026} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.318 & 389.7 & 0.200 \\
+ & MC Dropout + NSCP (MC-NSCP) & Exact Conformal (MC $\hat{\sigma}$) & 0.864 & 1386.6 & 0.800 \\
+ & Deep Ensemble + NSCP (Ens-NSCP) & Exact Conformal (Ens $\hat{\sigma}$) & 0.909 & 1925.9 & 0.800 \\
+ & \textbf{LMDN + NSCP (RF scale, Ours)} & Exact Conformal (RF $\hat{\sigma}$) & 0.955 & 1800.8 & 1.000 \\
 \midrule
-\textbf{SNL} & NSCP (Conformal) & \textbf{1.000} & 2472.69 & \textbf{1.000} \\
- & MC Dropout & 0.600 & 501.19 & 0.667 \\
- & Deep Ensemble (E=3) & 0.467 & 460.15 & 0.000 \\
+\textbf{SNL} & MC Dropout ($T=50$)~\cite{wei_remaining_2021} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.533 & 1231.9 & 0.667 \\
+ & Deep Ensemble ($E=5$)~\cite{martiri_evidential_2026} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.200 & 382.1 & 0.000 \\
+ & MC Dropout + NSCP (MC-NSCP) & Exact Conformal (MC $\hat{\sigma}$) & 1.000 & 8709.9 & 1.000 \\
+ & Deep Ensemble + NSCP (Ens-NSCP) & Exact Conformal (Ens $\hat{\sigma}$) & 1.000 & 12481.2 & 1.000 \\
+ & \textbf{LMDN + NSCP (RF scale, Ours)} & Exact Conformal (RF $\hat{\sigma}$) & 0.933 & 3124.4 & 0.667 \\
 \midrule
-\textbf{CLO} & NSCP (Conformal) & \textbf{0.886} & 377.03 & \textbf{1.000} \\
- & MC Dropout & 0.629 & 290.35 & 0.857 \\
- & Deep Ensemble (E=3) & 0.143 & 75.03 & 0.000 \\
-
+\textbf{CLO} & MC Dropout ($T=50$)~\cite{wei_remaining_2021} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.629 & 287.4 & 0.786 \\
+ & Deep Ensemble ($E=5$)~\cite{martiri_evidential_2026} & Uncalibrated Gaussian ($\pm 1.645\hat{\sigma}$) & 0.143 & 72.5 & 0.000 \\
+ & MC Dropout + NSCP (MC-NSCP) & Exact Conformal (MC $\hat{\sigma}$) & 0.929 & 682.6 & 1.000 \\
+ & Deep Ensemble + NSCP (Ens-NSCP) & Exact Conformal (Ens $\hat{\sigma}$) & 0.943 & 747.8 & 0.857 \\
+ & \textbf{LMDN + NSCP (RF scale, Ours)} & Exact Conformal (RF $\hat{\sigma}$) & 0.886 & 408.9 & 1.000 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}

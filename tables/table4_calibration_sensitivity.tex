@@ -1,15 +1,25 @@
-\begin{table}[t]
-\centering
-\caption{Sensitivity Analysis of Conformal Coverage and Average Interval Width for LMDN under NSCP}
+\begin{table}[!t]
+\caption{Exact LMDN--NSCP Sensitivity Across Nominal Coverage Levels (Mean$\pm$Std Over 5 Seeds)}
 \label{tab:calibration_sensitivity}
-\small
-\begin{tabular}{lcccccc}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-Dataset & \multicolumn{2}{c}{Nominal Coverage: 80\%} & \multicolumn{2}{c}{Nominal Coverage: 90\%} & \multicolumn{2}{c}{Nominal Coverage: 95\%} \\
- & Coverage & Interval Width & Coverage & Interval Width & Coverage & Interval Width \\
+Dataset ($N_{\mathrm{cal}}$) & $1-\alpha$ & $k_\alpha$ & Emp. Cov. & Mean Width \\
 \midrule
-\textbf{HUST} & 0.636 & 930.15 & 0.909 & 1650.54 & 0.955 & 1800.82 \\
-\textbf{CLO} & 0.686 & 277.68 & 0.886 & 377.03 & 0.886 & 397.82 \\
+\textbf{CLO (22)} & 0.80 & 19 & 0.834$\pm$0.049 & 339.0$\pm$33.7 \\
+ & 0.90 & 21 & 0.934$\pm$0.038 & 581.4$\pm$264.2 \\
+ & 0.95 & 22 & 0.954$\pm$0.042 & 1034.3$\pm$692.2 \\
+\midrule
+\textbf{HUST 80/20 (11)} & 0.80 & 10 & 0.709$\pm$0.121 & 1138.5$\pm$133.6 \\
+ & 0.90 & 11 & 0.882$\pm$0.110 & 1609.5$\pm$376.2 \\
+ & 0.95 & 12 & 1.000$\pm$0.000 & $\infty$ \\
+\midrule
+\textbf{HUST 65/35 (19)} & 0.80 & 16 & 0.700$\pm$0.106 & 1073.3$\pm$176.1 \\
+ & 0.90 & 18 & 0.764$\pm$0.078 & 1257.9$\pm$216.4 \\
+ & 0.95 & 19 & 0.836$\pm$0.094 & 1639.7$\pm$375.5 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
+\parbox{\columnwidth}{\vspace{2pt}\scriptsize\textit{Note:} Under exact Eq.~(\ref{eq:nscp_quantile}), finite 95\% intervals require $N_{\mathrm{cal}}\ge 19$. On HUST 80/20 ($N_{\mathrm{cal}}=11$), $k_{0.05}=12=N_{\mathrm{cal}}+1$ yields $q_{\mathrm{nscp}}=+\infty$ (guaranteed coverage $1.000$). Increasing $N_{\mathrm{cal}}$ to 19 (65/35 split) restores finite 95\% intervals.}
 \end{table}

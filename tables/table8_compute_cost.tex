@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\caption{Model Complexity and Computational Cost (Averaged Across Datasets)}
+\label{tab:compute_cost}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & Params & Train (s) & Cal.+Inf. (s) \\
+\midrule
+Ridge + NSCP & --- & 0.08 & $<0.05$ \\
+Random Forest + NSCP & --- & 0.23 & $<0.05$ \\
+LSTM (2-layer, 64) + NSCP & 140,833 & 46.02 & 0.48 \\
+\textbf{LMDN (Ours) + NSCP} & \textbf{37,044} & \textbf{17.53} & \textbf{0.71} \\
+Deep Ensemble ($E=5$ LMDN) & 185,220 & 87.63 & 0.71 \\
+\bottomrule
+\end{tabular*}
+\parbox{\columnwidth}{\vspace{2pt}\scriptsize\textit{Hardware:} Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz (64 cores, 376.3 GB RAM), PyTorch 2.12.0+cpu.}
+\end{table}

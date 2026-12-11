@@ -1,0 +1,48 @@
+\begin{table}[!t]
+\caption{Detailed Tensor Shapes of the Proposed LMDN Model ($C=32$, $H=100$, $d=1000$)}
+\label{tab:model_architecture}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Sub-module} & \textbf{Operation} & \textbf{Input Shape} & \textbf{Output Shape} \\
+\midrule
+\multirow{3}{*}{\textbf{Feature Extractor} $f_\theta$} 
+  & Linear & $100{\times}1000$ & $100{\times}32$ \\
+  & ReLU & $100{\times}32$ & $100{\times}32$ \\
+  & Dropout ($p=0.2$) & $100{\times}32$ & $100{\times}32$ \\
+\midrule
+\multirow{3}{*}{\textbf{SOH Head} $\sigma_\phi$}
+  & Linear & $100{\times}32$ & $100{\times}16$ \\
+  & ReLU & $100{\times}16$ & $100{\times}16$ \\
+  & Linear + Sigmoid & $100{\times}16$ & $100{\times}1$ \\
+\midrule
+\textbf{Sequence LSTM} & LSTM (1 layer) & $100{\times}32$ & $100{\times}16$ \\
+\midrule
+\textbf{Sequence Pooling} & Last, mean, max & $100{\times}16$ & $48$ \\
+\midrule
+\multirow{4}{*}{\textbf{Sequence Readout} $\text{MLP}_\text{seq}$} 
+  & Linear & $48$ & $16$ \\
+  & ReLU & $16$ & $16$ \\
+  & Dropout ($p=0.5$) & $16$ & $16$ \\
+  & Linear & $16$ & $1$ \\
+\midrule
+\textbf{Rate Summary} & Slope and end SOH & $100{\times}1$ & $2$ \\
+\midrule
+\multirow{4}{*}{\textbf{Rate Readout} $\text{MLP}_\text{phys}$}
+  & Linear & $2$ & $16$ \\
+  & ReLU & $16$ & $16$ \\
+  & Dropout ($p=0.2$) & $16$ & $16$ \\
+  & Linear & $16$ & $1$ \\
+\midrule
+\multirow{3}{*}{\textbf{Gating Head} $\text{MLP}_\text{gate}$}
+  & Linear & $48$ & $8$ \\
+  & ReLU & $8$ & $8$ \\
+  & Linear + Sigmoid & $8$ & $1$ \\
+\midrule
+\textbf{Fusion} & Weighted combination & $3$ scalars & $1$ \\
+\bottomrule
+\end{tabular*}
+\parbox{\columnwidth}{\vspace{2pt}\scriptsize\textit{Note:} Shapes are reported per cell; a batch dimension $B$ is prepended during training. The raw input is $H\times d=100\times1000$. Sequence pooling concatenates the last, temporal-mean, and element-wise maximum LSTM states. The rate summary is $[h_\text{end},z_\text{scale}]^T$, and fusion receives $RUL_\text{dd}$, $RUL_\text{phys}$, and $g$.}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\caption{Ablation Study of LMDN Physics-Guided and Architectural Components (90\% Exact NSCP; Mean Over 3 Seeds)}
+\label{tab:ablation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Variant & \multicolumn{2}{c}{MATR-1} & \multicolumn{2}{c}{MATR-2} & \multicolumn{2}{c}{HUST} & \multicolumn{2}{c}{SNL} & \multicolumn{2}{c}{CLO} & Mono. \\
+ & RMSE & Width & RMSE & Width & RMSE & Width & RMSE & Width & RMSE & Width & Viol. \\
+\midrule
+\textbf{Full LMDN} & 233.4 & 581 & 330.7 & 947 & 444.1 & 1894 & 779.7 & 3590 & 169.9 & 645 & 0.4601 \\
+w/o Mono & 236.2 & 574 & 367.6 & 945 & 460.1 & 1676 & 746.9 & 3665 & 170.5 & 567 & 0.4741 \\
+w/o Start & 233.5 & 599 & 351.2 & 999 & 472.7 & 1752 & 642.9 & 3574 & 163.8 & 564 & 0.3581 \\
+w/o Rate Path & 217.3 & 588 & 333.6 & 1012 & 458.9 & 2272 & 614.1 & 3958 & 172.8 & 489 & 0.0684 \\
+w/o LSTM Path & 404.9 & 925 & 527.0 & 1551 & 427.9 & 1514 & 622.1 & 2666 & 330.9 & 1161 & 0.3207 \\
+Fixed Gate (g=0.5) & 270.7 & 592 & 401.3 & 994 & 451.0 & 1853 & 635.3 & 3264 & 195.2 & 579 & 0.3717 \\
+\bottomrule
+\end{tabular*}
+\parbox{\textwidth}{\vspace{2pt}\scriptsize\textit{Note:} Mono. Viol. is the mean fraction of consecutive cycle pairs with $h_{i,t+1} > h_{i,t}$ across all five test sets.}
+\end{table*}

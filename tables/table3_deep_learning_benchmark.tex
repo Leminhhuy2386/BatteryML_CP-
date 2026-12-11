@@ -1,23 +1,28 @@
-\begin{table*}[t]
-\centering
-\caption{Deep Learning Conformal Calibration Benchmark: LSTM vs. LMDN (Nominal Confidence Level: 90\%)}
+\begin{table*}[!t]
+\caption{Deep Learning Conformal Calibration Benchmark: LSTM vs. LMDN (90\% Nominal Coverage; Mean$\pm$Std Over 5 Seeds/Splits)}
 \label{tab:deep_benchmark}
-\small
-\begin{tabular}{llrrrrrrrr}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
 \toprule
-Dataset & Model & Point & Point & \multicolumn{3}{c}{SCP} & \multicolumn{3}{c}{NSCP} \\
- & & RMSE & MAE & Cov. & Width & Late Cov. & Cov. & Width & Late Cov. \\
+Dataset & Model & Point RMSE & Point MAE & \multicolumn{3}{c}{SCP (Exact)} & \multicolumn{3}{c}{NSCP (Exact)} \\
+ & & (cycles) & (cycles) & Cov. & Width & Low-RUL & Cov. & Width & Low-RUL \\
 \midrule
-\textbf{MATR-1} & LSTM (Baseline) & 182.45 & 112.79 & 0.976 & 1388.98 & 1.000 & 0.952 & 912.63 & 1.000 \\
-\textbf{\textbf{MATR-1}} & \textbf{LMDN (Ours)} & 247.66 & 126.18 & 0.976 & 2158.55 & 1.000 & 0.952 & 699.00 & 1.000 \\
-\textbf{MATR-2} & LSTM (Baseline) & 257.19 & 217.41 & 1.000 & 1388.98 & 1.000 & 0.925 & 946.69 & 0.750 \\
-\textbf{\textbf{MATR-2}} & \textbf{LMDN (Ours)} & 310.01 & 197.44 & 1.000 & 2158.55 & 1.000 & 0.950 & 1287.27 & 1.000 \\
-\textbf{HUST} & LSTM (Baseline) & 475.32 & 386.50 & 1.000 & 2407.72 & 1.000 & 0.818 & 2109.66 & 0.800 \\
-\textbf{\textbf{HUST}} & \textbf{LMDN (Ours)} & 382.12 & 309.25 & 1.000 & 2159.84 & 1.000 & 0.909 & 1650.54 & 0.800 \\
-\textbf{SNL} & LSTM (Baseline) & 340.93 & 262.99 & 1.000 & 2232.58 & 1.000 & 1.000 & 3973.44 & 1.000 \\
-\textbf{\textbf{SNL}} & \textbf{LMDN (Ours)} & 289.51 & 220.56 & 1.000 & 2205.04 & 1.000 & 1.000 & 2472.69 & 1.000 \\
-\textbf{CLO} & LSTM (Baseline) & 228.06 & 135.03 & 0.886 & 565.28 & 0.929 & 0.886 & 785.03 & 0.929 \\
-\textbf{\textbf{CLO}} & \textbf{LMDN (Ours)} & 159.32 & 113.50 & 0.800 & 298.23 & 0.929 & 0.886 & 377.03 & 1.000 \\
+\textbf{MATR-1} & LSTM~\cite{ren_data-driven_2021} & 193.0$\pm$67.7 & 118.1$\pm$27.0 & 0.957$\pm$0.038 & 1335.3$\pm$648.8 & 0.978 & 0.933$\pm$0.035 & 902.6$\pm$325.6 & 0.978 \\
+ & \textbf{LMDN (Ours)} & 261.5$\pm$70.7 & 131.6$\pm$24.5 & 0.948$\pm$0.057 & 2120.6$\pm$939.5 & 1.000 & 0.952$\pm$0.026 & 804.4$\pm$306.8 & 0.978 \\
+\midrule
+\textbf{MATR-2} & LSTM~\cite{ren_data-driven_2021} & 233.7$\pm$40.8 & 178.7$\pm$35.5 & 0.965$\pm$0.070 & 1335.3$\pm$648.8 & 0.950 & 0.960$\pm$0.068 & 1105.5$\pm$341.6 & 0.950 \\
+ & \textbf{LMDN (Ours)} & 348.9$\pm$47.9 & 233.0$\pm$34.5 & 0.920$\pm$0.160 & 2120.6$\pm$939.5 & 0.975 & 0.885$\pm$0.118 & 1217.7$\pm$438.7 & 0.925 \\
+\midrule
+\textbf{HUST} & LSTM~\cite{ren_data-driven_2021} & 467.5$\pm$45.1 & 372.2$\pm$37.3 & 0.927$\pm$0.102 & 2037.8$\pm$603.8 & 0.880 & 0.891$\pm$0.098 & 3372.0$\pm$1394.1 & 0.760 \\
+ & \textbf{LMDN (Ours)} & 453.8$\pm$40.1 & 372.6$\pm$34.9 & 0.864$\pm$0.104 & 1628.5$\pm$464.4 & 0.720 & 0.882$\pm$0.110 & 1609.5$\pm$376.2 & 0.720 \\
+\midrule
+\textbf{SNL} & LSTM~\cite{ren_data-driven_2021} & 678.1$\pm$179.4 & 558.0$\pm$183.7 & 0.893$\pm$0.108 & 2524.2$\pm$471.9 & 1.000 & 0.893$\pm$0.108 & 2745.2$\pm$465.0 & 1.000 \\
+ & \textbf{LMDN (Ours)} & 774.0$\pm$172.9 & 627.5$\pm$171.2 & 0.813$\pm$0.107 & 2206.9$\pm$217.0 & 0.733 & 0.973$\pm$0.033 & 3787.8$\pm$662.9 & 0.933 \\
+\midrule
+\textbf{CLO} & LSTM~\cite{ren_data-driven_2021} & 215.4$\pm$25.8 & 124.5$\pm$15.7 & 0.894$\pm$0.076 & 823.7$\pm$547.6 & 0.957 & 0.903$\pm$0.070 & 1081.3$\pm$494.0 & 0.857 \\
+ & \textbf{LMDN (Ours)} & 175.2$\pm$13.7 & 114.6$\pm$4.4 & 0.897$\pm$0.058 & 539.2$\pm$262.7 & 0.957 & 0.934$\pm$0.038 & 581.4$\pm$264.2 & 1.000 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}

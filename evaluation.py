@@ -16,6 +16,17 @@ from batteryml.builders import MODELS
 import batteryml.models.rul_predictors
 
 
+def exact_conformal_quantile(scores, alpha):
+    scores = np.asarray(scores, dtype=np.float64).ravel()
+    n_cal = len(scores)
+    k = int(np.ceil((n_cal + 1) * (1.0 - alpha)))
+    if k <= 0:
+        return 0.0
+    if k > n_cal:
+        return float("inf")
+    return float(np.sort(scores)[k - 1])
+
+
 def run_sklearn_eval(pkl_path, X_test, y_test, alpha=0.1, epsilon=1e-3):
     with open(pkl_path, 'rb') as f:
         data = pickle.load(f)
@@ -25,9 +36,8 @@ def run_sklearn_eval(pkl_path, X_test, y_test, alpha=0.1, epsilon=1e-3):
     cal_residuals = data['cal_residuals']
     cal_sigmas = data['cal_sigmas']
     
-    n_samples = len(cal_residuals)
     scores = cal_residuals / cal_sigmas
-    q_val = np.quantile(scores, np.clip((1 - alpha) * (1 + 1 / n_samples), 0.0, 1.0))
+    q_val = exact_conformal_quantile(scores, alpha)
     
     y_test_preds = np.mean([m.predict(X_test) for m in models], axis=0)
     sigmas_test = np.clip(np.mean([em.predict(X_test) for em in error_models], axis=0), epsilon, None)
@@ -75,7 +85,7 @@ def run_deep_eval(config_path, ckpt_path, error_pkl_path, dataset, device, alpha
     sigmas_test = np.clip(error_model.predict(X_test_flat), epsilon, None)
     
     scores_cal = cal_residuals / sigmas_cal
-    q_nscp = np.quantile(scores_cal, np.clip((1 - alpha) * (1 + 1 / len(scores_cal)), 0.0, 1.0))
+    q_nscp = exact_conformal_quantile(scores_cal, alpha)
     
     lower_bounds = pred_test_phys - q_nscp * sigmas_test
     upper_bounds = pred_test_phys + q_nscp * sigmas_test
